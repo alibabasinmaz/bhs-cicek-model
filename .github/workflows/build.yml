@@ -1,0 +1,24 @@
+name: Modeli derle ve Replicate'e gonder
+on:
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disk ac
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: true
+          docker-images: false
+      - uses: actions/checkout@v4
+      - name: Cog kur
+        run: |
+          sudo curl -fsSL -o /usr/local/bin/cog "https://github.com/replicate/cog/releases/latest/download/cog_$(uname -s)_$(uname -m)"
+          sudo chmod +x /usr/local/bin/cog
+          cog --version
+      - name: Giris
+        run: echo "$TOKEN" | cog login --token-stdin
+        env:
+          TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+      - name: Push
+        run: cog push r8.im/alibabasinmaz/bhs-cicek
